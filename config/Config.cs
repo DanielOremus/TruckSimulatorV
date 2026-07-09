@@ -13,13 +13,13 @@ namespace TruckSimulatorV.config
     public class Config
     {
         public readonly ScriptSettings scriptSettings;
-        private readonly string settingsFileName;
-        private readonly List<BaseSection> sections = new List<BaseSection>();
+        private readonly string _settingsFileName;
+        private readonly List<BaseSection> _sections = new List<BaseSection>();
         public Config(string pathToSettingsFile)
         {
             var (fileName, settings) = ReadSettingsFile(pathToSettingsFile);
             scriptSettings = settings;
-            settingsFileName = fileName;
+            _settingsFileName = fileName;
         }
         public void Save()
         {
@@ -40,18 +40,18 @@ namespace TruckSimulatorV.config
         }
         public void InitAllSections()
         {
-            foreach (BaseSection section in sections)
+            foreach (BaseSection section in _sections)
             {
                 section.InitSection(scriptSettings);
             }
             Save();
-            Logger.SendLog($"Successfully applied settings from \"{settingsFileName}\" file");
+            Logger.SendLog($"Successfully applied settings from \"{_settingsFileName}\" file");
         }
 
         public T RegisterSection<T>(string sectionName) where T : BaseSection
         {
             var section = (T)Activator.CreateInstance(typeof(T), sectionName);
-            sections.Add(section);
+            _sections.Add(section);
             return section;
 
         }

@@ -15,17 +15,18 @@ namespace TruckSimulatorV.config
     {
         public class ScriptKeys
         {
-            private static ScriptKeys instance;
+            private static ScriptKeys _instance;
             public static ScriptKeys GetInstance()
             {
-                if (instance == null)
+                if (_instance == null)
                 {
-                    instance = new ScriptKeys();
+                    _instance = new ScriptKeys();
                 }
-                return instance;
+                return _instance;
             }
                
             public Keys ToggleMenuKey { get; private set; } = Keys.F10;
+            public Keys ShowPosKey { get; private set; } = Keys.F5;
         }
         public ScriptKeys GetKeys()
         {

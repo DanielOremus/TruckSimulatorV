@@ -12,9 +12,9 @@ namespace TruckSimulatorV.ui
 {
     public class UIManager
     {
-        private static readonly ObjectPool pool = new ObjectPool();
+        private static readonly ObjectPool _pool = new ObjectPool();
 
-        public static ObjectPool Pool => pool;
+        public static ObjectPool Pool => _pool;
 
         public static void RegisterMenu(NativeMenu menu)
         {

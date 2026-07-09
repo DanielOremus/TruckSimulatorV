@@ -52,7 +52,16 @@
     <Compile Include="config\BaseSection.cs" />
     <Compile Include="config\Config.cs" />
     <Compile Include="config\Constants.cs" />
-    <Compile Include="JobMap.cs" />
+    <Compile Include="constants\ScriptBlips.cs" />
+    <Compile Include="constants\ScriptMarkers.cs" />
+    <Compile Include="constants\ScriptSettingsSections.cs" />
+    <Compile Include="map\interfaces\IScriptBlip.cs" />
+    <Compile Include="map\interfaces\IScriptMarker.cs" />
+    <Compile Include="map\interfaces\IStaticBlip.cs" />
+    <Compile Include="map\ScriptBlip.cs" />
+    <Compile Include="map\StaticBlip.cs" />
+    <Compile Include="map\ScriptMarker.cs" />
+    <Compile Include="map\JobMap.cs" />
     <Compile Include="config\KeysSection.cs" />
     <Compile Include="logic\JobManager.cs" />
     <Compile Include="ui\JobMenu.cs" />

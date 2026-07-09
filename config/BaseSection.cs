@@ -1,12 +1,4 @@
-﻿using TruckSimulatorV.utils;
-using GTA;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TruckSimulatorV.config;
+﻿using GTA;
 
 namespace TruckSimulatorV.config
 {

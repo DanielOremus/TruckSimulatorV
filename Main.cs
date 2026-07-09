@@ -4,6 +4,9 @@ using System;
 using System.Windows.Forms;
 using TruckSimulatorV.config;
 using TruckSimulatorV.ui;
+using GTA.Math;
+using TruckSimulatorV.constants;
+using TruckSimulatorV.logic;
 
 namespace TruckSimulatorV
 {
@@ -11,8 +14,9 @@ namespace TruckSimulatorV
     {
         private Config MainConfig;
         private KeysSection.ScriptKeys ScriptKeys;
-        private JobMap JobMap;
-        private JobMenu JobMenu;
+        private readonly JobMap JobMap = JobMap.GetInstance();
+        private readonly JobMenu JobMenu = JobMenu.GetInstance();
+        private readonly JobManager JobManager = JobManager.GetInstance();
         public Main()
         {
             Tick += OnTick;
@@ -26,12 +30,14 @@ namespace TruckSimulatorV
         }
         void OnTick(object sender, EventArgs e)
         {
-            JobMap.RenderMarker();
+            JobMap.RenderMarker(ScriptMarkers.JobMarker);
 
             UIManager.Pool.Process();
 
-            if (JobMap.IsOnMarker(Game.Player.Character.Position) && !JobMenu.Menu.Visible)
+            if (JobMap.IsOnMarker(ScriptMarkers.JobMarker, Game.Player.Character.Position, 1.3f) && !JobMenu.Menu.Visible)
                 JobMenu.ShowOpenHint(ScriptKeys.ToggleMenuKey);
+
+            JobManager.OnTick();
         }
         void OnKeyDown(object sender, KeyEventArgs e)
         {
@@ -39,36 +45,42 @@ namespace TruckSimulatorV
         }
         void OnKeyUp(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == ScriptKeys.ToggleMenuKey && JobMap.IsOnMarker(Game.Player.Character.Position))
+            if (e.KeyCode == ScriptKeys.ToggleMenuKey && JobMap.IsOnMarker(ScriptMarkers.JobMarker, Game.Player.Character.Position, 1.3f))
             {
                 JobMenu.Open();
+            }
+            if(e.KeyCode == ScriptKeys.ShowPosKey)
+            {
+                Vector3 pos = Game.Player.Character.Position;
+                float heading = Game.Player.Character.Heading;
+                GTA.UI.Notification.PostTicker($"X: {pos.X}, Y: {pos.Y}, Z: {pos.Z}, H: {heading}", true);
+                //
+                System.IO.File.WriteAllText(@"scripts/TruckSimulatorV_coords.ini", $"OUTPUT:\n{pos.X}, {pos.Y}, {pos.Z}, {heading}");
             }
         }
 
         void OnAbort(object sender, EventArgs e)
         {
-            JobMap.RemoveBlips();
+            JobMap.RemoveAllBlips();
+            JobManager.RemoveVehicles();
         }
 
         public void InitScriptSettings()
         {
             MainConfig = new Config(Constants.CONFIG_FILE_PATH);
-            var keySection = MainConfig.RegisterSection<KeysSection>(Constants.SettingsSectionName.KEY_SECTION);
+            var keySection = MainConfig.RegisterSection<KeysSection>(ScriptSettingsSections.KeySection);
             MainConfig.InitAllSections();
             ScriptKeys = keySection.GetKeys();
         }
 
         public void InitScriptMenu()
         {
-            JobMenu = JobMenu.Instance;
             UIManager.RegisterMenu(JobMenu.Menu);
-
         }
 
         public void InitMapObjects()
         {
-            JobMap = new JobMap();
-            JobMap.CreateBlip();
+            JobMap.CreateBlip(ScriptBlips.JobBlip);
             Logger.SendLog("Map preparation finished successfully");
         }
 
@@ -83,8 +95,6 @@ namespace TruckSimulatorV
             InitScriptMenu();
 
             Logger.SendLog($"Initialized {Constants.SCRIPT_NAME} script");
-
         }
-
     }
 }
